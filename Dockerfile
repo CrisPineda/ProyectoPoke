@@ -19,21 +19,10 @@ RUN if [ -d dist ]; then cp -r dist /tmp/site; \
 # Etapa de producción
 FROM nginx:1.27-alpine
 
-location = /poke { return 301 /poke/; }
+# Copia la configuración de Nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-RUN rm -f /etc/nginx/conf.d/default.conf && \
-    printf '%s\n' \
-    'server {' \
-    '    listen 80;' \
-    '    server_name _;' \
-    '    root /usr/share/nginx/html;' \
-    '    index index.html;' \
-    '    location = / { return 302 /poke/; }' \
-    '    location /poke/ {' \
-    '        try_files $uri $uri/ /poke/index.html;' \
-    '    }' \
-    '}' > /etc/nginx/conf.d/default.conf
-
+# Copia los archivos compilados
 COPY --from=builder /tmp/site/ /usr/share/nginx/html/poke/
 
 EXPOSE 80
