@@ -1,0 +1,11 @@
+services:
+  proyectopoke:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: proyectopoke
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.host=react.christianpinedaalarcon.com"
+      - "traefik.port=80"
