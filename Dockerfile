@@ -19,6 +19,8 @@ RUN if [ -d dist ]; then cp -r dist /tmp/site; \
 # Etapa de producción
 FROM nginx:1.27-alpine
 
+location = /poke { return 301 /poke/; }
+
 RUN rm -f /etc/nginx/conf.d/default.conf && \
     printf '%s\n' \
     'server {' \
